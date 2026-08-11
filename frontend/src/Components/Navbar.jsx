@@ -41,6 +41,7 @@ const Navbar = () => {
         {/* <div className="w-40  ">
          <a href="#home"><img src="" alt="" /></a> 
         </div> */}
+        <h1>{username}</h1>
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-8 lg:flex">

@@ -1,10 +1,40 @@
 import React, { useState } from "react";
+import axios from "axios";
 
 function BookAppointment({ selectDoctor }) {
   const [doctor, setDoctor] = useState(selectDoctor);
+  const [appointmentData, setAppointmentData] = useState({
+    doctorId:doctor._id,
+    appointmentDate: "",
+    appointmentTime: "",
+    reason: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setAppointmentData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+      e.preventDefault();
+    try {
+      const res = await axios.post(
+        "http://localhost:3001/api/Appointment/CreateAppointment",
+        appointmentData,
+         { withCredentials: true },
+      );
+       setAppointmentData({
+        appointmentDate: "",
+    appointmentTime: "",
+    reason: "",
+       })
+    } catch (error) {
+      console.log(error)
+    }
+  };
 
   return (
-    <div>
+    <div className="flex gap-10">
       <div
         key={doctor._id}
         className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition duration-300"
@@ -29,7 +59,7 @@ function BookAppointment({ selectDoctor }) {
         <div className="p-5">
           {/* Doctor Name */}
           <h2 className="text-xl font-bold text-gray-800">
-            Dr. {doctor.userId?.username}
+           {doctor.userId?.username}
           </h2>
 
           {/* Specialization */}
@@ -65,10 +95,45 @@ function BookAppointment({ selectDoctor }) {
           </div>
 
           {/* Button */}
-          <button className="w-full mt-5 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-300">
-            confirm Appointment
-          </button>
         </div>
+      </div>
+      <div className="w-100 m-10">
+        <label className="label">appointment Date</label>
+        <input
+          type="Date"
+          value={appointmentData.appointmentDate}
+          name="appointmentDate"
+          className="input"
+          placeholder="appointment Date"
+          onChange={handleChange}
+        />
+        <label className="label">appointment Time</label>
+        <input
+          type="text"
+          value={appointmentData.appointmentTime}
+          name="appointmentTime"
+          className="input"
+          placeholder="appointment Time"
+          onChange={handleChange}
+        />
+        <label className="label">Reason for Visit</label>
+        <textarea
+          value={appointmentData.reason}
+          name="reason"
+          className="input"
+          placeholder="Reason"
+          onChange={handleChange}
+        />
+      
+
+        <button
+          className=" mt-5 bg-blue-600
+             hover:bg-blue-700 text-white font-semibold py-3
+              rounded-xl transition duration-300"
+          onClick={handleSubmit}
+        >
+          confirm Appointment
+        </button>
       </div>
     </div>
   );

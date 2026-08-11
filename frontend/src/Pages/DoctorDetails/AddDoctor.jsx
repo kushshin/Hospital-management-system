@@ -180,21 +180,7 @@ function AddDoctor() {
               <option value="Saturday">Saturday</option>
               <option value="Sunday">Sunday</option>
             </select>
-          {/* <input
-            type="text"
-            name="day"
-            className="input"
-            placeholder="Day"
-            onChange={handleAvailability}
-            /> */}
-          {/* <input
-            type="text"
-            value={doctorData.availability[0]?.startTime}
-            name="startTime"
-            className="input"
-            placeholder="StartTime"
-            onChange={handleAvailability}
-          /> */}
+      
            <select
             value={doctorData.availability[0]?.startTime}
             name="startTime" onChange={handleAvailability} className=" border border-gray-300 rounded-[3px] p-2.5" >
@@ -219,14 +205,7 @@ function AddDoctor() {
               <option value="18:00">18:00</option>
               <option value="19:00">19:00</option>
             </select>
-          {/* <input
-            type="text"
-            value={doctorData.availability[0]?.endTime}
-            name="endTime"
-            className="input"
-            placeholder="EndTime"
-            onChange={handleAvailability}
-          /> */}
+         
             </div>
           <input type="file" className="file-input file-input-accent" />
 

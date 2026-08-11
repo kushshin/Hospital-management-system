@@ -3,6 +3,7 @@ import PatientModel from "../Models/PatientModel.js";
 import DoctorModel from "../Models/DoctorModel.js";
 
 const createAppointment = async (req, res) => {
+  console.log(req.body)
   try {
     const {
       doctorId,
@@ -85,5 +86,13 @@ const createAppointment = async (req, res) => {
     });
   }
 };
+
+// const getMyAppointments=async(req,res)=>{
+//   try {
+//     const patient = await AppointmentModel.findOne({userId:req.user.id})
+//   } catch (error) {
+    
+//   }
+// }
 
 export { createAppointment };

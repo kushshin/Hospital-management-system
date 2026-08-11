@@ -8,7 +8,7 @@ import BookAppointment from "./BookAppointment";
 
 function PatientDashBoard() {
   const [activeTab, setActiveTab] = useState("DashBoard");
-  const[selectDoctor,setSelectDoctor] = useState(null)
+  const [selectDoctor, setSelectDoctor] = useState(null);
   return (
     <div>
       <div className="flex gap-4 m-5">
@@ -19,17 +19,28 @@ function PatientDashBoard() {
             </button>
             <button onClick={() => setActiveTab("Profile")}>My profile</button>
             <button onClick={() => setActiveTab("Doctors")}>Doctors</button>
-            <button onClick={() => setActiveTab("Appointments")}>Appointments</button>
-           
+            <button onClick={() => setActiveTab("Appointments")}>
+              My Appointments
+            </button>
           </div>
         </div>
         <div className="border rounded-lg">
-          {activeTab === "DashBoard" ? <PatientInfo /> : 
-          activeTab === "Profile" ?  <PatientInfo setActiveTab={setActiveTab}/> : 
-          activeTab === "EditProfile" ? <PatientProfile/> :
-          activeTab === "Doctors" ? <AllDoctors setActiveTab={setActiveTab} setSelectDoctor={setSelectDoctor}/> : 
-          activeTab === "BookAppointment"? <BookAppointment selectDoctor={selectDoctor}/> : <MyAppointments/>}
-        
+          {activeTab === "DashBoard" ? (
+            <PatientInfo />
+          ) : activeTab === "Profile" ? (
+            <PatientInfo setActiveTab={setActiveTab} />
+          ) : activeTab === "EditProfile" ? (
+            <PatientProfile />
+          ) : activeTab === "Doctors" ? (
+            <AllDoctors
+              setActiveTab={setActiveTab}
+              setSelectDoctor={setSelectDoctor}
+            />
+          ) : activeTab === "BookAppointment" ? (
+            <BookAppointment selectDoctor={selectDoctor} />
+          ) : (
+            <MyAppointments />
+          )}
         </div>
       </div>
     </div>
